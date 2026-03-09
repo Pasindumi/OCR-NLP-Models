@@ -1,0 +1,387 @@
+2026-03-09 13:38:20,258 - OCR-Service - INFO - Received file: Screenshot 2026-03-09 133110.png
+2026-03-09 13:38:20,281 - OCR-Service - INFO - Preprocessing image...
+2026-03-09 13:38:20,593 - OCR-Service - INFO - Running OCR...
+2026-03-09 13:38:21,888 - OCR-Service - ERROR - Error processing bill: OCR Error: tesseract is not installed or it's not in your PATH. See README file for more information.
+2026-03-09 13:38:22,012 - OCR-Service - ERROR - Traceback (most recent call last):
+  File "C:\chill grand peoject\OCR-NLP-Models\Inventory_model\venv\Lib\site-packages\pytesseract\pytesseract.py", line 275, in run_tesseract
+    proc = subprocess.Popen(cmd_args, **subprocess_args())
+  File "C:\Program Files\Python313\Lib\subprocess.py", line 1038, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                        pass_fds, cwd, env,
+                        ^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+                        gid, gids, uid, umask,
+                        ^^^^^^^^^^^^^^^^^^^^^^
+                        start_new_session, process_group)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\subprocess.py", line 1550, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+                             # no special security
+                             ^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+                             cwd,
+                             ^^^^
+                             startupinfo)
+                             ^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\chill grand peoject\OCR-NLP-Models\Inventory_model\src\ocr.py", line 17, in extract_text_from_image
+    text = pytesseract.image_to_string(pil_image, lang=languages, config=custom_config)
+  File "C:\chill grand peoject\OCR-NLP-Models\Inventory_model\venv\Lib\site-packages\pytesseract\pytesseract.py", line 486, in image_to_string
+    return {
+           ~
+    ...<2 lines>...
+        Output.STRING: lambda: run_and_get_output(*args),
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    }[output_type]()
+    ~~~~~~~~~~~~~~^^
+  File "C:\chill grand peoject\OCR-NLP-Models\Inventory_model\venv\Lib\site-packages\pytesseract\pytesseract.py", line 489, in <lambda>
+    Output.STRING: lambda: run_and_get_output(*args),
+                           ~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "C:\chill grand peoject\OCR-NLP-Models\Inventory_model\venv\Lib\site-packages\pytesseract\pytesseract.py", line 352, in run_and_get_output
+    run_tesseract(**kwargs)
+    ~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\chill grand peoject\OCR-NLP-Models\Inventory_model\venv\Lib\site-packages\pytesseract\pytesseract.py", line 280, in run_tesseract
+    raise TesseractNotFoundError()
+pytesseract.pytesseract.TesseractNotFoundError: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\chill grand peoject\OCR-NLP-Models\Inventory_model\main.py", line 49, in extract_bill
+    raw_text = extract_text_from_image(processed_image)
+  File "C:\chill grand peoject\OCR-NLP-Models\Inventory_model\src\ocr.py", line 20, in extract_text_from_image
+    raise RuntimeError(f"OCR Error: {str(e)}")
+RuntimeError: OCR Error: tesseract is not installed or it's not in your PATH. See README file for more information.
+
+2026-03-09 13:40:03,743 - OCR-Service - INFO - Received file: Screenshot 2026-03-09 133110.png
+2026-03-09 13:40:03,744 - OCR-Service - INFO - Preprocessing image...
+2026-03-09 13:40:03,883 - OCR-Service - INFO - Running OCR...
+2026-03-09 13:40:06,548 - OCR-Service - INFO - Extracted Text:
+Liceria Invoice
+
+Co.
+
+4123 456 789 Date:
+
+hello@reallygreatsite.com 69.89.2022
+
+123 Anywhere St., Any City,
+
+ST 223
+
+Tor Project:
+
+Mr.Benjamin Shah t.Work Project 3
+
+CEO Waxderie 2.Work Project 2
+
+Qty Description Price
+
+20 Kg Rice Rs.4000
+
+5 Kg Chicken Rs.3008
+
+36 Carrot Rs.2508
+Total: Rs.9508
+
+Payment Texas
+
+Price excludes tax.
+
+The final project will be
+
+piven after paveent is complete.
+
+jaynent can be transferred to
+
+paytent@reallygreatsite.com.
+
+2026-03-09 13:40:06,552 - OCR-Service - INFO - Extracting items...
+2026-03-09 13:43:13,430 - OCR-Service - INFO - Received file: Screenshot 2026-03-09 133110.png
+2026-03-09 13:43:13,488 - OCR-Service - INFO - Preprocessing image...
+2026-03-09 13:43:13,653 - OCR-Service - INFO - Running OCR...
+2026-03-09 13:43:16,119 - OCR-Service - INFO - Extracted Text:
+Liceria Invoice
+
+Co.
+
+4123 456 789 Date:
+
+hello@reallygreatsite.com 69.89.2022
+
+123 Anywhere St., Any City,
+
+ST 223
+
+Tor Project:
+
+Mr.Benjamin Shah t.Work Project 3
+
+CEO Waxderie 2.Work Project 2
+
+Qty Description Price
+
+20 Kg Rice Rs.4000
+
+5 Kg Chicken Rs.3008
+
+36 Carrot Rs.2508
+Total: Rs.9508
+
+Payment Texas
+
+Price excludes tax.
+
+The final project will be
+
+piven after paveent is complete.
+
+jaynent can be transferred to
+
+paytent@reallygreatsite.com.
+
+2026-03-09 13:43:16,119 - OCR-Service - INFO - Extracting items...
+2026-03-09 13:46:18,125 - OCR-Service - INFO - Received file: Screenshot 2026-03-09 133110.png
+2026-03-09 13:46:18,126 - OCR-Service - INFO - Preprocessing image...
+2026-03-09 13:46:18,199 - OCR-Service - INFO - Running OCR...
+2026-03-09 13:46:20,334 - OCR-Service - INFO - Extracted Text:
+Liceria Invoice
+
+Co.
+
+4123 456 789 Date:
+
+hello@reallygreatsite.com 69.89.2022
+
+123 Anywhere St., Any City,
+
+ST 223
+
+Tor Project:
+
+Mr.Benjamin Shah t.Work Project 3
+
+CEO Waxderie 2.Work Project 2
+
+Qty Description Price
+
+20 Kg Rice Rs.4000
+
+5 Kg Chicken Rs.3008
+
+36 Carrot Rs.2508
+Total: Rs.9508
+
+Payment Texas
+
+Price excludes tax.
+
+The final project will be
+
+piven after paveent is complete.
+
+jaynent can be transferred to
+
+paytent@reallygreatsite.com.
+
+2026-03-09 13:46:20,345 - OCR-Service - INFO - Extracting items...
+2026-03-09 14:10:07,670 - OCR-Service - INFO - Received file: Screenshot 2026-03-09 133110.png
+2026-03-09 14:10:07,808 - OCR-Service - INFO - Received 4 dynamic inventory items for matching.
+2026-03-09 14:10:07,814 - OCR-Service - INFO - Preprocessing image...
+2026-03-09 14:10:09,177 - OCR-Service - INFO - Running OCR...
+2026-03-09 14:10:13,974 - OCR-Service - INFO - Extracted Text:
+Liceria Invoice
+
+Co.
+
+4123 456 789 Date:
+
+hello@reallygreatsite.com 69.89.2022
+
+123 Anywhere St., Any City,
+
+ST 223
+
+Tor Project:
+
+Mr.Benjamin Shah t.Work Project 3
+
+CEO Waxderie 2.Work Project 2
+
+Qty Description Price
+
+20 Kg Rice Rs.4000
+
+5 Kg Chicken Rs.3008
+
+36 Carrot Rs.2508
+Total: Rs.9508
+
+Payment Texas
+
+Price excludes tax.
+
+The final project will be
+
+piven after paveent is complete.
+
+jaynent can be transferred to
+
+paytent@reallygreatsite.com.
+
+2026-03-09 14:10:13,975 - OCR-Service - INFO - Extracting items...
+2026-03-09 14:49:39,202 - OCR-Service - INFO - Received file: Screenshot 2026-03-09 144912.png
+2026-03-09 14:49:39,242 - OCR-Service - INFO - Received 4 dynamic inventory items for matching.
+2026-03-09 14:49:39,249 - OCR-Service - INFO - Preprocessing image...
+2026-03-09 14:49:39,651 - OCR-Service - INFO - Running OCR...
+2026-03-09 14:49:43,297 - OCR-Service - INFO - Extracted Text:
+Liceria Invoice
+
+Co.
+
+#123 456 789 Gate:
+
+hellogzeallygreatsite.coa 09.69.2822
+
+423 Anywhere St., Any City,
+
+51 123
+
+Tor Projects
+
+MreBenjamin Shab A.Work Project 3
+
+CEO Warderie 2.Work Project 2
+
+Qty Oescription Price
+
+\u0bb5\u0bb4\u0bc1 Rice 85,4066.
+
+sKg Chicken 85,3066.
+
+\u0baa\u0bb4\u0bc1 Carrot 85,2506
+
+sKg Pork 85,6066.
+Total: 854756.
+
+Payment Texas
+
+Price excludes tax.
+
+The final project will be
+
+fives after pevaent 1$ complete.
+
+jayment can be transferred to
+
+payment@reallygreatsite.cos.
+
+2026-03-09 14:49:43,306 - OCR-Service - INFO - Extracting items...
+2026-03-09 14:53:52,003 - OCR-Service - INFO - Received file: Screenshot 2026-03-09 144912.png
+2026-03-09 14:53:52,004 - OCR-Service - INFO - Received 4 dynamic inventory items for matching.
+2026-03-09 14:53:52,007 - OCR-Service - INFO - Preprocessing image...
+2026-03-09 14:53:52,349 - OCR-Service - INFO - Running OCR...
+2026-03-09 14:53:54,501 - OCR-Service - INFO - Extracted Text:
+. \u0b9f .
+Liceria Invoice
+Co.
++123 456 789 Date:
+hello@reallygreatsite.com 09.09.2022
+123 Anywhere St., Any City,
+
+ST 123
+
+Tor Project:
+
+Mx.Benjamin Shah 1.Work Project 1
+
+CEO Warderie 2.Work Project 2
+
+Qty Description Price
+
+10Kg Rice Rs . 4900
+
+5Kg Chicken Rs .3000
+
+30kg Carrot Rs. 2500
+
+5Kg Pork Rs. 8000
+Total: Rs.17500
+
+Payment Terms
+
+Price excludes tax.
+
+The final project will be
+
+given after payment is complete.
+
+Payment can be transferred to
+
+payment@reallygreatsite.com.
+
+2026-03-09 14:53:54,517 - OCR-Service - INFO - Extracting items...
+2026-03-09 14:53:54,529 - OCR-Service - ERROR - Error processing bill: name 'log_info' is not defined
+2026-03-09 14:53:54,564 - OCR-Service - ERROR - Traceback (most recent call last):
+  File "C:\chill grand peoject\OCR-NLP-Models\Inventory_model\main.py", line 67, in extract_bill
+    extracted_items = extract_items_from_text(raw_text, dynamic_inventory)
+  File "C:\chill grand peoject\OCR-NLP-Models\Inventory_model\src\extract_items.py", line 83, in extract_items_from_text
+    log_info(f"Processing {len(lines)} lines for item extraction...")
+    ^^^^^^^^
+NameError: name 'log_info' is not defined
+
+2026-03-09 14:55:47,241 - OCR-Service - INFO - Received file: Screenshot 2026-03-09 144912.png
+2026-03-09 14:55:47,251 - OCR-Service - INFO - Received 4 dynamic inventory items for matching.
+2026-03-09 14:55:47,266 - OCR-Service - INFO - Preprocessing image...
+2026-03-09 14:55:48,418 - OCR-Service - INFO - Running OCR...
+2026-03-09 14:55:50,502 - OCR-Service - INFO - Extracted Text:
+. \u0b9f .
+Liceria Invoice
+Co.
++123 456 789 Date:
+hello@reallygreatsite.com 09.09.2022
+123 Anywhere St., Any City,
+
+ST 123
+
+Tor Project:
+
+Mx.Benjamin Shah 1.Work Project 1
+
+CEO Warderie 2.Work Project 2
+
+Qty Description Price
+
+10Kg Rice Rs . 4900
+
+5Kg Chicken Rs .3000
+
+30kg Carrot Rs. 2500
+
+5Kg Pork Rs. 8000
+Total: Rs.17500
+
+Payment Terms
+
+Price excludes tax.
+
+The final project will be
+
+given after payment is complete.
+
+Payment can be transferred to
+
+payment@reallygreatsite.com.
+
+2026-03-09 14:55:50,543 - OCR-Service - INFO - Extracting items...
+2026-03-09 14:55:50,545 - OCR-Service - INFO - Processing 38 lines for item extraction...
+2026-03-09 14:55:50,597 - OCR-Service - INFO - Extracted: Rice (kiri samba) (Qty: 10.0 kg) | Confidence: 0.9
+2026-03-09 14:55:50,598 - OCR-Service - INFO - Extracted: Chicken (Qty: 5.0 kg) | Confidence: 1.0
+2026-03-09 14:55:50,598 - OCR-Service - INFO - Extracted: carrot (Qty: 30.0 kg) | Confidence: 0.83
+2026-03-09 14:55:50,599 - OCR-Service - INFO - Extracted: Pork (Qty: 5.0 kg) | Confidence: 0.6
